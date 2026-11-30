@@ -5,7 +5,6 @@ class Solution:
             (intervals[i][1], intervals[i][0], intervals[i][2], i)
             for i in range(n)
         ]
-        # Sort by right endpoint.
         arr.sort(key=lambda x: x[0])
 
         dp = [[0] * 5 for _ in range(n + 1)]
@@ -13,7 +12,7 @@ class Solution:
 
         for i in range(n):
             r, l, weight, idx = arr[i]
-            # Use binary search to find intervals whose right endpoints are smaller than l.
+  
             k = bisect_left(arr, (l,), hi=i)
 
             for j in range(1, 5):
